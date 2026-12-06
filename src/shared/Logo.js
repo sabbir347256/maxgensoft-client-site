@@ -8,7 +8,7 @@ const Logo = ({ light = false }) => {
         <Puzzle size={22} />
       </span>
       <span className={`text-2xl font-bold ${light ? "text-white" : "text-navy"}`}>
-        Web <span className="text-primary">Teck</span>
+        Maxgen <span className="text-primary">Soft</span>
       </span>
     </Link>
   );

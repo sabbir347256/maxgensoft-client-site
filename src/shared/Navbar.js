@@ -3,7 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, ShoppingCart, Menu, ChevronDown, ChevronRight, Orbit } from "lucide-react";
+import {
+  Search,
+  ShoppingCart,
+  Menu,
+  ChevronDown,
+  ChevronRight,
+  Orbit,
+} from "lucide-react";
 import Logo from "./Logo";
 import Button from "./Button";
 import MobileMenu from "./MobileMenu";
@@ -26,7 +33,9 @@ const DropdownItem = ({ child }) => {
   return (
     <li className="group/sub relative">
       {child.href ? (
-        <Link href={child.href} className={itemClass}>{content}</Link>
+        <Link href={child.href} className={itemClass}>
+          {content}
+        </Link>
       ) : (
         <div className={`${itemClass} cursor-pointer`}>{content}</div>
       )}
@@ -72,7 +81,7 @@ const Navbar = () => {
             <Logo />
           </div>
 
-          {/* Desktop menu */}
+       
           <nav className="hidden items-center gap-8 lg:flex">
             {menu.map((item) => (
               <div key={item.title} className="group relative">
@@ -103,18 +112,26 @@ const Navbar = () => {
             ))}
           </nav>
 
-          {/* Right side */}
           <div className="flex items-center gap-3">
-            <button aria-label="Search" className="grid h-10 w-10 place-items-center rounded-full text-primary hover:bg-white">
+            <button
+              aria-label="Search"
+              className="grid h-10 w-10 place-items-center rounded-full text-primary hover:bg-white"
+            >
               <Search size={20} />
             </button>
-            <Link href="/shop" aria-label="Cart" className="relative grid h-10 w-10 place-items-center rounded-full bg-white text-navy">
+            <Link
+              href="/shop"
+              aria-label="Cart"
+              className="relative grid h-10 w-10 place-items-center rounded-full bg-white text-navy"
+            >
               <ShoppingCart size={18} />
               <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-primary text-[10px] font-bold text-white">
                 0
               </span>
             </Link>
-            <Button href="/contact" className="hidden xl:inline-flex">Make Appointment</Button>
+            {/* <Button href="/contact" className="hidden">
+              Make Appointment
+            </Button> */}
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"

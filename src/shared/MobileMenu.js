@@ -52,13 +52,11 @@ const MobileMenu = ({ open, onClose }) => {
 
   return (
     <div className={`fixed inset-0 z-50 lg:hidden ${open ? "visible" : "invisible delay-700"}`}>
-      {/* Overlay */}
       <div
         onClick={onClose}
         className={`absolute inset-0 bg-navy/60 transition-opacity duration-700 ${open ? "opacity-100" : "opacity-0"}`}
       />
 
-      {/* Slide panel */}
       <aside
         className={`absolute right-0 top-0 h-full w-80 max-w-[85%] overflow-y-auto bg-white p-6 shadow-2xl transition-transform duration-700 ease-in-out ${
           open ? "translate-x-0" : "translate-x-full"
