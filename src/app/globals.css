@@ -6,8 +6,10 @@
   --color-ink: #1a1a3a;
   --color-soft: #eef1ff;
   --color-accent: #9a86ff;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-inter), var(--font-bn), ui-sans-serif, system-ui, sans-serif;
+  --font-heading:
+    var(--font-jakarta), var(--font-bn), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -47,4 +49,90 @@ h6 {
 
 .float-slow {
   animation: float 5s ease-in-out infinite;
+}
+
+@keyframes heroRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroRingSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes heroRingPulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+@keyframes heroFloatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-float-gentle {
+  animation: heroFloatGentle 5s ease-in-out infinite;
+}
+
+.hero-ring-spin {
+  animation: heroRingSpin 22s linear infinite;
+}
+
+.hero-ring-spin-reverse {
+  animation: heroRingSpinReverse 16s linear infinite;
+}
+
+.hero-ring-pulse {
+  animation: heroRingPulse 3.2s ease-in-out infinite;
+}
+
+.hero-ring-pulse-delayed {
+  animation: heroRingPulse 3.2s ease-in-out infinite 1s;
+}
+
+html[lang="bn"] body,
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] h4,
+html[lang="bn"] h5,
+html[lang="bn"] h6,
+html[lang="bn"] p,
+html[lang="bn"] a,
+html[lang="bn"] span,
+html[lang="bn"] button,
+html[lang="bn"] input,
+html[lang="bn"] textarea,
+html[lang="bn"] select {
+  font-family: var(--font-bn), sans-serif !important;
+  letter-spacing: 0 !important;
+  font-synthesis-weight: none;
+}
+
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] h4 {
+  line-height: 1.45;
 }
