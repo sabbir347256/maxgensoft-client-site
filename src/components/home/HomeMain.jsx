@@ -24,7 +24,7 @@ const HomeMain = () => {
       <BrandsSection />
       <TeamSection />
       <TestimonialSection />
-      <ConsultationSection />
+      {/* <ConsultationSection /> */}
       <BlogSection />
     </>
   );
