@@ -23,11 +23,11 @@ const HeroSection = () => {
             <span className="hero-ring-pulse-delayed absolute h-16 w-16 rounded-full bg-primary/10" />
           </div>
 
-          <span className="relative mb-3 block text-xs font-bold uppercase tracking-wider text-primary">
+          <span className="relative mb-3 block text-lg font-bold uppercase tracking-wider text-primary">
             {h.tag}
           </span>
 
-          <h1 className="relative text-4xl font-extrabold leading-[1.15] text-navy md:text-5xl lg:text-[54px]">
+          <h1 className="relative text-6xl font-extrabold leading-[1.15] text-navy md:text-5xl lg:text-[54px]">
             {h.title}
           </h1>
 
@@ -66,7 +66,7 @@ const HeroSection = () => {
         </div>
 
         <div className="order-1 relative flex justify-center lg:order-2 lg:col-span-6 lg:justify-end">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-72 w-72 rounded-full border border-white/80" />
+          
           <Image
             src={heroimage}
             alt={h.alt}

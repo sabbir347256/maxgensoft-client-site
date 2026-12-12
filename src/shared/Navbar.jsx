@@ -76,7 +76,7 @@ const Navbar = () => {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+        className={`sticky top-0 z-40 w-full transition-all duration-300 py-5 ${
           sticky ? "bg-[#E1EAFF] shadow-lg" : "bg-[#E1EAFF]"
         }`}
       >
