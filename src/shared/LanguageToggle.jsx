@@ -25,14 +25,14 @@ const LanguageToggle = () => {
           isBn ? "text-navy" : "text-white"
         }`}
       >
-        EN
+        ENG
       </span>
       <span
         className={`relative z-10 text-center transition-colors duration-300 ${
           isBn ? "text-white" : "text-navy"
         }`}
       >
-        বাং
+        বাংলা
       </span>
     </button>
   );
