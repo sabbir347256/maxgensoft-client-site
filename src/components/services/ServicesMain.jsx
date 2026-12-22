@@ -17,7 +17,11 @@ const ServicesMain = () => {
       <PageBanner title={t.menu.services} />
       <section className="py-20">
         <div className="container-x">
-          <SectionTitle tag={s.pageTag} title={s.title} highlight={s.highlight} />
+          <SectionTitle
+            tag={s.pageTag}
+            title={s.title}
+            highlight={s.highlight}
+          />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((item) => (
               <ServiceCard key={item.title} service={item} />

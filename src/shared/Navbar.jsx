@@ -10,12 +10,15 @@ import {
   ChevronDown,
   ChevronRight,
   Orbit,
+  LogOut,
+  User,
 } from "lucide-react";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import LanguageToggle from "./LanguageToggle";
 import { useLanguage } from "@/context/LanguageContext";
 import { menu } from "@/data/menu";
+import { useAuth } from "@/context/AuthContext";
 
 const itemClass =
   "flex items-center justify-between gap-3 rounded-md px-3 py-2 font-semibold text-navy transition-colors hover:bg-soft hover:text-primary";
@@ -66,6 +69,7 @@ const Navbar = () => {
   const [sticky, setSticky] = useState(false);
   const pathname = usePathname();
   const { t } = useLanguage();
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setSticky(window.scrollY > 80);
@@ -133,6 +137,31 @@ const Navbar = () => {
                 0
               </span>
             </Link>
+
+            {user ? (
+              <div className="flex items-center gap-2 hidden lg:flex">
+                <div className="pr-4 border-r border-slate-200">
+                  <p className="text-sm font-medium text-navy">{user.name}</p>
+                  <p className="text-xs text-slate-500">{user.email}</p>
+                </div>
+                <button
+                  onClick={logout}
+                  className="h-10 w-10 place-items-center rounded-full bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 transition-colors"
+                  aria-label="Logout"
+                >
+                  <LogOut size={20} />
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 hidden lg:flex">
+                <Link
+                  href="/auth/login"
+                  className="h-10 w-10 place-items-center rounded-full bg-primary text-white hover:bg-navy"
+                >
+                  <User size={20} />
+                </Link>
+              </div>
+            )}
             <button
               onClick={() => setOpen(true)}
               aria-label={t.common.openMenu}

@@ -2,6 +2,8 @@ import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { QueryProvider } from "@/components/providers/QueryProvider";
 import Topbar from "@/shared/Topbar";
 import Navbar from "@/shared/Navbar";
 import Footer from "@/shared/Footer";
@@ -37,12 +39,16 @@ const RootLayout = ({ children }) => {
       className={`${jakarta.variable} ${inter.variable} ${solaimanLipi.variable}`}
     >
       <body className="font-sans antialiased">
-        <LanguageProvider>
-          <Topbar />
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </LanguageProvider>
+        <QueryProvider>
+          <AuthProvider>
+            <LanguageProvider>
+              <Topbar />
+              <Navbar />
+              <main>{children}</main>
+              <Footer />
+            </LanguageProvider>
+          </AuthProvider>
+        </QueryProvider>
       </body>
     </html>
   );
