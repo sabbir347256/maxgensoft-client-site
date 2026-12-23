@@ -1,9 +1,11 @@
 import BlogDetailsMain from "@/components/blog/BlogDetailsMain";
 
-const BlogDetailsPage = () => {
+const BlogDetailsPage = async ({ params }) => {
+  const { id } = await params;
+
   return (
     <div>
-      <BlogDetailsMain />
+      <BlogDetailsMain blogId={id} />
     </div>
   );
 };

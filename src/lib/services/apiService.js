@@ -1,149 +1,13 @@
 import { api } from "@/lib/api";
 
-/**
- * @typedef {Object} Service
- * @property {string} _id
- * @property {string} id
- * @property {string} title
- * @property {string} icon
- * @property {string} image
- * @property {string} description
- * @property {string} [details]
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} Project
- * @property {string} _id
- * @property {string} id
- * @property {string} title
- * @property {string} category
- * @property {string} [client]
- * @property {string} image
- * @property {string} description
- * @property {string} [details]
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} TeamMember
- * @property {string} _id
- * @property {string} id
- * @property {string} name
- * @property {string} role
- * @property {string} email
- * @property {string} phone
- * @property {string} image
- * @property {string} [bio]
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} Blog
- * @property {string} _id
- * @property {string} id
- * @property {string} title
- * @property {string} author
- * @property {string} date
- * @property {number} comments
- * @property {string} image
- * @property {string} excerpt
- * @property {string} content
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} Testimonial
- * @property {string} _id
- * @property {string} id
- * @property {string} name
- * @property {string} role
- * @property {string} company
- * @property {string} image
- * @property {string} content
- * @property {number} rating
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} Faq
- * @property {string} _id
- * @property {string} id
- * @property {string} question
- * @property {string} answer
- * @property {number} order
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} PricingPlan
- * @property {string} _id
- * @property {string} id
- * @property {string} name
- * @property {number} price
- * @property {boolean} popular
- * @property {string[]} features
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} Product
- * @property {string} _id
- * @property {string} id
- * @property {string} name
- * @property {number} price
- * @property {string} image
- * @property {string} description
- * @property {string} category
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} GalleryImage
- * @property {string} _id
- * @property {string} id
- * @property {string} title
- * @property {string} image
- * @property {string} category
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} Counter
- * @property {string} _id
- * @property {string} id
- * @property {string} number
- * @property {string} label
- * @property {string} icon
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
-/**
- * @typedef {Object} User
- * @property {string} _id
- * @property {string} id
- * @property {string} name
- * @property {string} email
- * @property {string} role
- * @property {boolean} isActive
- * @property {string} createdAt
- * @property {string} updatedAt
- */
-
 class ApiService {
-  // Auth
   async register(name, email, password, role) {
-    const response = await api.post("/auth/register", { name, email, password, role });
+    const response = await api.post("/auth/register", {
+      name,
+      email,
+      password,
+      role,
+    });
     return response.data;
   }
 
@@ -158,11 +22,18 @@ class ApiService {
   }
 
   async changePassword(oldPassword, newPassword) {
-    const response = await api.patch("/auth/change-password", { oldPassword, newPassword });
+    const response = await api.patch("/auth/change-password", {
+      oldPassword,
+      newPassword,
+    });
     return response.data;
   }
 
-  // Services
+  async getAboutData() {
+    const response = await api.get("/about");
+    return response.data;
+  }
+
   async getAllServices(params) {
     const response = await api.get("/services", { params });
     return response.data;
@@ -188,7 +59,6 @@ class ApiService {
     return response.data;
   }
 
-  // Projects
   async getAllProjects(params) {
     const response = await api.get("/projects", { params });
     return response.data;
@@ -214,7 +84,6 @@ class ApiService {
     return response.data;
   }
 
-  // Team
   async getAllTeamMembers(params) {
     const response = await api.get("/team", { params });
     return response.data;
@@ -240,7 +109,6 @@ class ApiService {
     return response.data;
   }
 
-  // Blogs
   async getAllBlogs(params) {
     const response = await api.get("/blogs", { params });
     return response.data;
@@ -266,7 +134,6 @@ class ApiService {
     return response.data;
   }
 
-  // Testimonials
   async getAllTestimonials(params) {
     const response = await api.get("/testimonials", { params });
     return response.data;
@@ -292,7 +159,6 @@ class ApiService {
     return response.data;
   }
 
-  // Faqs
   async getAllFaqs() {
     const response = await api.get("/faqs");
     return response.data;
@@ -318,7 +184,6 @@ class ApiService {
     return response.data;
   }
 
-  // Pricing
   async getAllPricingPlans() {
     const response = await api.get("/pricing");
     return response.data;
@@ -344,7 +209,6 @@ class ApiService {
     return response.data;
   }
 
-  // Products
   async getAllProducts(params) {
     const response = await api.get("/products", { params });
     return response.data;
@@ -370,7 +234,6 @@ class ApiService {
     return response.data;
   }
 
-  // Gallery
   async getAllGalleryImages(params) {
     const response = await api.get("/gallery", { params });
     return response.data;
@@ -396,13 +259,11 @@ class ApiService {
     return response.data;
   }
 
-  // Stats
   async getCounters() {
     const response = await api.get("/stats");
     return response.data;
   }
 
-  // Users (Admin only)
   async getAllUsers(params) {
     const response = await api.get("/users", { params });
     return response.data;
@@ -428,13 +289,11 @@ class ApiService {
     return response.data;
   }
 
-  // Messages
   async sendMessage(data) {
     const response = await api.post("/messages", data);
     return response.data;
   }
 
-  // Subscribers
   async subscribeNewsletter(email) {
     const response = await api.post("/subscribers", { email });
     return response.data;

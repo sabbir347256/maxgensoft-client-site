@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Newspaper,
+} from "lucide-react";
 import SectionTitle from "@/shared/SectionTitle";
 import BlogCard from "@/components/common/BlogCard";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,15 +17,18 @@ const BlogSection = ({ limit = 3 }) => {
   const { t } = useLanguage();
   const { data: apiBlogs, isLoading, error } = useBlogs({ limit: 50 });
 
-  console.log(apiBlogs)
+  const blogs = Array.isArray(apiBlogs?.data)
+    ? apiBlogs.data
+    : Array.isArray(apiBlogs)
+      ? apiBlogs
+      : [];
 
-  const blogs = apiBlogs || [];
   const toneMap = [0, 1, 2, 3, 4, 5];
-
   const [startIndex, setStartIndex] = useState(0);
 
   const visibleCount = Math.min(limit, blogs.length);
   const canSlide = blogs.length > visibleCount;
+  const activeSlide = blogs.length > 0 ? startIndex % blogs.length : 0;
 
   const handlePrev = () => {
     setStartIndex((prev) => (prev - 1 + blogs.length) % blogs.length);
@@ -35,28 +44,29 @@ const BlogSection = ({ limit = 3 }) => {
 
   if (isLoading) {
     return (
-      <section className="relative overflow-hidden bg-[#F5F7FA] py-20 lg:py-24">
+      <section className="py-20 lg:py-24">
         <div className="container-x">
-          <div className="relative">
-            <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 select-none text-5xl font-extrabold uppercase tracking-wider text-[#684DF4]/[0.06] sm:text-6xl md:text-7xl">
-              ARTICLES
-            </span>
+          <div className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-slate-200/70 pb-8 md:flex-row md:items-end">
             <SectionTitle
-              tag={t.blog.tag}
-              title={t.blog.title}
-              highlight={t.blog.highlight}
+              tag={t?.blog?.tag || "Insights"}
+              title={t?.blog?.title || "Latest"}
+              highlight={t?.blog?.highlight || "Articles"}
             />
+            <div className="h-11 w-36 animate-pulse rounded-full bg-slate-200" />
           </div>
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3 py-10">
+
+          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="animate-pulse flex flex-col justify-between h-96 rounded-xl bg-slate-200"
+                className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white/80"
               >
-                <div className="h-56 bg-slate-300 rounded-t-xl" />
-                <div className="p-6">
-                  <div className="h-4 bg-slate-300 rounded w-3/4 mb-2" />
-                  <div className="h-3 bg-slate-300 rounded w-full" />
+                <div className="h-56 animate-pulse bg-slate-200" />
+                <div className="space-y-3 p-6">
+                  <div className="h-3.5 w-24 animate-pulse rounded bg-slate-200" />
+                  <div className="h-5 w-4/5 animate-pulse rounded bg-slate-200" />
+                  <div className="h-4 w-full animate-pulse rounded bg-slate-200" />
+                  <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200" />
                 </div>
               </div>
             ))}
@@ -68,23 +78,26 @@ const BlogSection = ({ limit = 3 }) => {
 
   if (error || blogs.length === 0) {
     return (
-      <section className="relative overflow-hidden bg-[#F5F7FA] py-20 lg:py-24">
+      <section className="py-20 lg:py-24">
         <div className="container-x">
-          <div className="relative">
-            <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 select-none text-5xl font-extrabold uppercase tracking-wider text-[#684DF4]/[0.06] sm:text-6xl md:text-7xl">
-              ARTICLES
-            </span>
+          <div className="mb-12">
             <SectionTitle
-              tag={t.blog.tag}
-              title={t.blog.title}
-              highlight={t.blog.highlight}
+              tag={t?.blog?.tag || "Insights"}
+              title={t?.blog?.title || "Latest"}
+              highlight={t?.blog?.highlight || "Articles"}
             />
           </div>
-          <div className="py-20 text-center">
-            <p className="text-slate-500 text-sm">
+          <div className="mx-auto max-w-md rounded-2xl border border-slate-200/80 bg-white/80 p-12 text-center backdrop-blur-xs">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#684DF4]/10 text-[#684DF4]">
+              <Newspaper size={26} />
+            </div>
+            <h3 className="mb-1.5 text-lg font-bold text-navy">
+              {error ? "Could not load articles" : "No articles yet"}
+            </h3>
+            <p className="text-sm text-slate-500">
               {error
                 ? "Failed to load blogs. Please try again later."
-                : "No blogs available."}
+                : "Check back soon for new stories and guides."}
             </p>
           </div>
         </div>
@@ -93,83 +106,87 @@ const BlogSection = ({ limit = 3 }) => {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[#F5F7FA] py-20 lg:py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(135deg, rgba(255,255,255,0.92) 0px, rgba(255,255,255,0.92) 55px, rgba(226,232,240,0.45) 55px, rgba(226,232,240,0.45) 115px)",
-        }}
-      />
-
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 top-10 h-64 w-96 text-[#684DF4]/[0.06]"
-        viewBox="0 0 420 260"
-        fill="none"
-      >
-        <path
-          d="M 20 220 C 120 110, 240 160, 400 20"
-          stroke="currentColor"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M 60 250 C 165 145, 275 190, 420 65"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-      </svg>
-
-      <div className="container-x relative z-10">
-        <div className="relative">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 select-none text-5xl font-extrabold uppercase tracking-wider text-[#684DF4]/[0.06] sm:text-6xl md:text-7xl"
-          >
-            ARTICLES
-          </span>
-
+    <section className="py-20 lg:py-24 min-h-screen  bg-[#f1f3f7]">
+      <div className="container-x">
+        {/* <div className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-slate-200/70 pb-8 md:flex-row md:items-end">
           <SectionTitle
-            tag={t.blog.tag}
-            title={t.blog.title}
-            highlight={t.blog.highlight}
+            tag={t?.blog?.tag || "Insights"}
+            title={t?.blog?.title || "Latest"}
+            highlight={t?.blog?.highlight || "Articles"}
           />
-        </div>
 
-        <div className="relative">
-          {canSlide && (
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous blog posts"
-              className="absolute -left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#684DF4] text-white shadow-lg shadow-[#684DF4]/35 transition-all duration-300 hover:scale-110 hover:bg-[#563ad8] lg:-left-14"
+          <div className="flex flex-wrap items-center gap-3">
+            {canSlide && (
+              <div className="flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 p-1 shadow-xs">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous blog posts"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-700 transition hover:bg-[#684DF4] hover:text-white"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <span className="px-2.5 text-xs font-semibold tabular-nums text-slate-600">
+                  {activeSlide + 1} / {blogs.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next blog posts"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-700 transition hover:bg-[#684DF4] hover:text-white"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            )}
+
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#684DF4]"
             >
-              <ChevronLeft size={20} />
-            </button>
-          )}
+              <span>{t?.blog?.viewAll || "All Articles"}</span>
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div> */}
 
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {displayedBlogs.map((b, idx) => (
+        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {displayedBlogs.map((b, idx) => (
+            <div
+              key={b._id || b.id || idx}
+              className="group rounded-2xl transition duration-300 hover:-translate-y-1.5"
+            >
               <BlogCard
-                key={b._id}
-                blog={{ ...b, tone: toneMap[idx] || 0 }}
+                blog={{
+                  ...b,
+                  tone: toneMap[(startIndex + idx) % toneMap.length],
+                }}
                 index={idx}
               />
-            ))}
-          </div>
-
-          {canSlide && (
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next blog posts"
-              className="absolute -right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#684DF4] text-white shadow-lg shadow-[#684DF4]/35 transition-all duration-300 hover:scale-110 hover:bg-[#563ad8] lg:-right-14"
-            >
-              <ChevronRight size={20} />
-            </button>
-          )}
+            </div>
+          ))}
         </div>
+
+        {canSlide && (
+          <div className="mt-10 flex items-center justify-center gap-2">
+            {blogs.slice(0, Math.min(blogs.length, 8)).map((b, idx) => {
+              const isActive = idx === activeSlide % Math.min(blogs.length, 8);
+              return (
+                <button
+                  key={b._id || b.id || idx}
+                  type="button"
+                  onClick={() => setStartIndex(idx)}
+                  aria-label={`Go to blog slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? "w-7 bg-[#684DF4]"
+                      : "w-2 bg-slate-300 hover:bg-slate-400"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

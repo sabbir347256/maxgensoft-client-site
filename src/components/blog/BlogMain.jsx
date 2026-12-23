@@ -9,7 +9,6 @@ const BlogMain = () => {
 
   return (
     <>
-      <PageBanner title={t.menu.blog} />
       <BlogSection limit={6} />
     </>
   );
