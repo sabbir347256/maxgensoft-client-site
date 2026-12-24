@@ -1,11 +1,6 @@
 import ServiceDetailsMain from "@/components/services/ServiceDetailsMain";
 
-const ServiceDetailsPage = () => {
-  return (
-    <div>
-      <ServiceDetailsMain />
-    </div>
-  );
-};
-
-export default ServiceDetailsPage;
+export default async function ServiceDetailsPage({ params }) {
+  const { id } = await params;
+  return <ServiceDetailsMain serviceId={id} />;
+}

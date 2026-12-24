@@ -40,7 +40,7 @@ export function useServices(params, options) {
     queryKey: queryKeys.servicesList(params),
     queryFn: async () => {
       const response = await apiService.getAllServices(params);
-      return response.data.data;
+      return response.data;
     },
     staleTime: 5 * 60 * 1000,
     ...options,
@@ -156,7 +156,7 @@ export function useTeamMembers(params, options) {
     queryKey: queryKeys.teamList(params),
     queryFn: async () => {
       const response = await apiService.getAllTeamMembers(params);
-      return response.data.data;
+      return response.data;
     },
     staleTime: 5 * 60 * 1000,
     ...options,

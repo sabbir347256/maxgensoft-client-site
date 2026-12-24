@@ -9,7 +9,7 @@ const TeamMain = () => {
 
   return (
     <>
-      <PageBanner title={t.menu.team} />
+      {/* <PageBanner title={t.menu.team} /> */}
       <TeamSection limit={6} />
     </>
   );

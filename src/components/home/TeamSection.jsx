@@ -5,10 +5,19 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import SectionTitle from "@/shared/SectionTitle";
 import TeamCard from "@/components/common/TeamCard";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTeamMembers } from "@/lib/hooks/useApi";
 
 const TeamSection = ({ limit = 3 }) => {
   const { t, data } = useLanguage();
-  const { team } = data;
+  const { data: apiResponse } = useTeamMembers({ limit: 50 });
+
+  const apiTeam = Array.isArray(apiResponse?.data)
+    ? apiResponse.data
+    : Array.isArray(apiResponse)
+      ? apiResponse
+      : [];
+
+  const team = apiTeam.length > 0 ? apiTeam : data?.team || [];
   const [startIndex, setStartIndex] = useState(0);
 
   const visibleCount = Math.min(limit, team.length);
@@ -26,8 +35,12 @@ const TeamSection = ({ limit = 3 }) => {
     return team[(startIndex + idx) % team.length];
   });
 
+  if (team.length === 0) {
+    return null;
+  }
+
   return (
-    <section className="relative overflow-hidden bg-white py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-10 lg:py-10 min-h-screen">
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-0 h-44 w-96 text-slate-200/70"
@@ -100,7 +113,7 @@ const TeamSection = ({ limit = 3 }) => {
           <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {displayedTeam.map((m, idx) => (
               <TeamCard
-                key={`${m.name}-${startIndex}-${idx}`}
+                key={`${m._id || m.id || m.name}-${startIndex}-${idx}`}
                 member={m}
                 index={idx}
               />

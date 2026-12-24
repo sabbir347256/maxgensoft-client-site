@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { User, Plus } from "lucide-react";
+import { Mail, Phone, User } from "lucide-react";
 import ImagePlaceholder from "@/shared/ImagePlaceholder";
 
 const defaultTeamImages = [
@@ -12,72 +11,76 @@ const defaultTeamImages = [
 
 const TeamCard = ({ member, index = 0 }) => {
   const memberImage =
-    member.image || defaultTeamImages[index % defaultTeamImages.length];
+    typeof member.image === "string" &&
+    member.image.trim() !== "" &&
+    !member.image.endsWith("/undefined")
+      ? member.image
+      : defaultTeamImages[index % defaultTeamImages.length];
 
   return (
-    <div className="group relative overflow-hidden rounded-xl bg-white p-3.5 shadow-[0_12px_35px_rgba(15,23,42,0.06)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:bg-[#684DF4] hover:shadow-[0_20px_45px_rgba(104,77,244,0.28)]">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 300 120"
-        fill="none"
-        className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-48 opacity-0 transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
-      >
-        <circle
-          cx="220"
-          cy="95"
-          r="55"
-          stroke="#FFFFFF"
-          strokeOpacity="0.14"
-          strokeWidth="1.5"
-        />
-        <circle
-          cx="220"
-          cy="95"
-          r="35"
-          stroke="#FFFFFF"
-          strokeOpacity="0.2"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M 130 110 Q 185 65 265 95"
-          stroke="#FFFFFF"
-          strokeOpacity="0.18"
-          strokeWidth="1.5"
-        />
-      </svg>
-
-      <div className="relative">
-        <Link
-          href="/team-details"
-          className="relative block overflow-hidden rounded-lg"
-        >
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#684DF4]/40 hover:shadow-[0_18px_40px_rgba(104,77,244,0.12)]">
+      <div className="relative h-72 w-full overflow-hidden bg-slate-100">
+        {memberImage ? (
+          <img
+            src={memberImage}
+            alt={member.name}
+            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+        ) : (
           <ImagePlaceholder
             icon={User}
-            tone={member.tone}
-            image={memberImage}
-            className="h-72 w-full rounded-lg transition-transform duration-700 ease-out group-hover:scale-105"
+            tone={member.tone ?? index}
+            className="h-full w-full"
           />
-          <div className="pointer-events-none absolute inset-0 bg-[#070B1E]/0 transition-colors duration-500 group-hover:bg-[#070B1E]/15" />
-        </Link>
+        )}
 
-        <Link
-          href="/team-details"
-          aria-label={member.name}
-          className="absolute -bottom-5 right-5 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#684DF4]/25 p-1 transition-all duration-500 ease-out group-hover:rotate-90 group-hover:bg-white/25"
-        >
-          <span className="grid h-full w-full place-items-center rounded-full bg-[#684DF4] text-white shadow-md transition-colors duration-500 group-hover:bg-white group-hover:text-[#684DF4]">
-            <Plus size={18} strokeWidth={2.5} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-transparent" />
+
+        {member.role && (
+          <span className="absolute bottom-3.5 left-4 rounded-full bg-[#684DF4] px-3.5 py-1 text-xs font-semibold text-white shadow-sm">
+            {member.role}
           </span>
-        </Link>
+        )}
       </div>
 
-      <div className="relative z-10 pb-3 pt-6 text-center">
-        <h3 className="text-lg font-bold text-[#0F172A] transition-colors duration-300 group-hover:text-white">
-          <Link href="/team-details">{member.name}</Link>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="text-xl font-bold text-[#0F172A] transition-colors duration-200 group-hover:text-[#684DF4]">
+          {member.name}
         </h3>
-        <p className="mt-1 text-xs font-medium text-[#684DF4] transition-colors duration-300 group-hover:text-white/90">
-          {member.role}
-        </p>
+
+        {member.bio && (
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+            {member.bio}
+          </p>
+        )}
+
+        {(member.email || member.phone) && (
+          <div className="mt-auto space-y-2.5 border-t border-slate-100 pt-4 text-sm text-slate-600">
+            {member.email && (
+              <a
+                href={`mailto:${member.email}`}
+                className="flex items-center gap-2.5 truncate transition-colors hover:text-[#684DF4]"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#684DF4]/10 text-[#684DF4]">
+                  <Mail size={15} />
+                </span>
+                <span className="truncate">{member.email}</span>
+              </a>
+            )}
+
+            {member.phone && (
+              <a
+                href={`tel:${member.phone}`}
+                className="flex items-center gap-2.5 transition-colors hover:text-[#684DF4]"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#684DF4]/10 text-[#684DF4]">
+                  <Phone size={15} />
+                </span>
+                <span>{member.phone}</span>
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
