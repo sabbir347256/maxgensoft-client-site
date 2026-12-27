@@ -1,84 +1,131 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import {
-  useServices, useCreateService, useUpdateService, useDeleteService,
-  useProjects, useCreateProject, useUpdateProject, useDeleteProject,
-  useTeamMembers, useCreateTeamMember, useUpdateTeamMember, useDeleteTeamMember,
-  useBlogs, useCreateBlog, useUpdateBlog, useDeleteBlog,
-  useTestimonials, useCreateTestimonial, useUpdateTestimonial, useDeleteTestimonial,
-  useFaqs, useCreateFaq, useUpdateFaq, useDeleteFaq,
-  usePricingPlans, useCreatePricingPlan, useUpdatePricingPlan, useDeletePricingPlan,
-  useUsers, useCreateUser, useUpdateUser, useDeleteUser,
+  useServices,
+  useCreateService,
+  useUpdateService,
+  useDeleteService,
+  useProjects,
+  useCreateProject,
+  useUpdateProject,
+  useDeleteProject,
+  useTeamMembers,
+  useCreateTeamMember,
+  useUpdateTeamMember,
+  useDeleteTeamMember,
+  useBlogs,
+  useCreateBlog,
+  useUpdateBlog,
+  useDeleteBlog,
+  useTestimonials,
+  useCreateTestimonial,
+  useUpdateTestimonial,
+  useDeleteTestimonial,
+  useFaqs,
+  useCreateFaq,
+  useUpdateFaq,
+  useDeleteFaq,
+  usePricingPlans,
+  useCreatePricingPlan,
+  useUpdatePricingPlan,
+  useDeletePricingPlan,
+  useUsers,
+  useCreateUser,
+  useUpdateUser,
+  useDeleteUser,
 } from "@/lib/hooks/useApi";
-import { Plus, Trash2, Edit, RefreshCw } from "lucide-react";
+import { Plus, Trash2, Edit } from "lucide-react";
+
+const formatCellValue = (value) => {
+  if (value === null || value === undefined || value === "") return "-";
+  if (typeof value === "boolean") return value ? "true" : "false";
+  if (Array.isArray(value)) return value.join(", ");
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+};
 
 const AdminDashboard = () => {
-  const { user, logout } = useAuth();
-
-  if (!user) {
-    window.location.href = "/auth/login";
-    return null;
-  }
-
+  const router = useRouter();
+  const { user, logout, loading: authLoading } = useAuth();
+  const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState("services");
 
-  // Services
-  const { data: services, isLoading: servicesLoading } = useServices({ limit: 50 });
+  const { data: services, isLoading: servicesLoading } = useServices({
+    limit: 50,
+  });
   const createService = useCreateService();
   const updateService = useUpdateService();
   const deleteService = useDeleteService();
 
-  // Projects
-  const { data: projects, isLoading: projectsLoading } = useProjects({ limit: 50 });
+  const { data: projects, isLoading: projectsLoading } = useProjects({
+    limit: 50,
+  });
   const createProject = useCreateProject();
   const updateProject = useUpdateProject();
   const deleteProject = useDeleteProject();
 
-  // Team
   const { data: team, isLoading: teamLoading } = useTeamMembers({ limit: 50 });
   const createTeam = useCreateTeamMember();
   const updateTeam = useUpdateTeamMember();
   const deleteTeam = useDeleteTeamMember();
 
-  // Blogs
   const { data: blogs, isLoading: blogsLoading } = useBlogs({ limit: 50 });
   const createBlog = useCreateBlog();
   const updateBlog = useUpdateBlog();
   const deleteBlog = useDeleteBlog();
 
-  // Testimonials
-  const { data: testimonials, isLoading: testimonialsLoading } = useTestimonials({ limit: 50 });
+  const { data: testimonials, isLoading: testimonialsLoading } =
+    useTestimonials({ limit: 50 });
   const createTestimonial = useCreateTestimonial();
   const updateTestimonial = useUpdateTestimonial();
   const deleteTestimonial = useDeleteTestimonial();
 
-  // Faqs
   const { data: faqs, isLoading: faqsLoading } = useFaqs();
   const createFaq = useCreateFaq();
   const updateFaq = useUpdateFaq();
   const deleteFaq = useDeleteFaq();
 
-  // Pricing
   const { data: pricing, isLoading: pricingLoading } = usePricingPlans();
   const createPricing = useCreatePricingPlan();
   const updatePricing = useUpdatePricingPlan();
   const deletePricing = useDeletePricingPlan();
 
-  // Users
   const { data: users, isLoading: usersLoading } = useUsers({ limit: 50 });
   const createUser = useCreateUser();
   const updateUser = useUpdateUser();
   const deleteUser = useDeleteUser();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (mounted && !authLoading && !user) {
+      router.replace("/auth/login");
+    }
+  }, [mounted, authLoading, user, router]);
+
+  if (!mounted || authLoading || !user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F7FA] text-slate-500 text-sm">
+        Loading admin panel...
+      </div>
+    );
+  }
 
   const tabs = [
     { key: "services", label: "Services", count: services?.length || 0 },
     { key: "projects", label: "Projects", count: projects?.length || 0 },
     { key: "team", label: "Team Members", count: team?.length || 0 },
     { key: "blogs", label: "Blogs", count: blogs?.length || 0 },
-    { key: "testimonials", label: "Testimonials", count: testimonials?.length || 0 },
+    {
+      key: "testimonials",
+      label: "Testimonials",
+      count: testimonials?.length || 0,
+    },
     { key: "faqs", label: "FAQs", count: faqs?.length || 0 },
     { key: "pricing", label: "Pricing Plans", count: pricing?.length || 0 },
     { key: "users", label: "Users", count: users?.length || 0 },
@@ -86,7 +133,7 @@ const AdminDashboard = () => {
 
   const handleLogout = () => {
     logout();
-    window.location.href = "/auth/login";
+    router.replace("/auth/login");
   };
 
   return (
@@ -94,7 +141,9 @@ const AdminDashboard = () => {
       <header className="bg-white shadow-sm sticky top-0 z-20">
         <div className="container-x px-6 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold text-navy">Admin Dashboard</h1>
+            <h1 className="text-2xl font-extrabold text-navy">
+              Admin Dashboard
+            </h1>
             <p className="text-sm text-slate-500">Welcome back, {user.name}</p>
           </div>
           <div className="flex items-center gap-4">
@@ -110,7 +159,6 @@ const AdminDashboard = () => {
       </header>
 
       <div className="container-x px-6 py-8">
-        {/* Tabs */}
         <div className="flex gap-2 overflow-x-auto mb-8 pb-2 scrollbar-hide">
           {tabs.map((tab) => (
             <button
@@ -127,17 +175,16 @@ const AdminDashboard = () => {
           ))}
         </div>
 
-        {/* Active Tab Content */}
         {activeTab === "services" && (
           <ResourceManager
             title="Services"
             items={services || []}
             loading={servicesLoading}
-            onCreate={createService.mutate}
+            onCreate={createService.mutateAsync}
             isCreating={createService.isPending}
-            onUpdate={updateService.mutate}
+            onUpdate={updateService.mutateAsync}
             isUpdating={updateService.isPending}
-            onDelete={deleteService.mutate}
+            onDelete={deleteService.mutateAsync}
             isDeleting={deleteService.isPending}
             fields={["title", "description", "icon", "image", "details"]}
           />
@@ -147,13 +194,20 @@ const AdminDashboard = () => {
             title="Projects"
             items={projects || []}
             loading={projectsLoading}
-            onCreate={createProject.mutate}
+            onCreate={createProject.mutateAsync}
             isCreating={createProject.isPending}
-            onUpdate={updateProject.mutate}
+            onUpdate={updateProject.mutateAsync}
             isUpdating={updateProject.isPending}
-            onDelete={deleteProject.mutate}
+            onDelete={deleteProject.mutateAsync}
             isDeleting={deleteProject.isPending}
-            fields={["title", "category", "client", "image", "description", "details"]}
+            fields={[
+              "title",
+              "category",
+              "client",
+              "image",
+              "description",
+              "details",
+            ]}
           />
         )}
         {activeTab === "team" && (
@@ -161,11 +215,11 @@ const AdminDashboard = () => {
             title="Team Members"
             items={team || []}
             loading={teamLoading}
-            onCreate={createTeam.mutate}
+            onCreate={createTeam.mutateAsync}
             isCreating={createTeam.isPending}
-            onUpdate={updateTeam.mutate}
+            onUpdate={updateTeam.mutateAsync}
             isUpdating={updateTeam.isPending}
-            onDelete={deleteTeam.mutate}
+            onDelete={deleteTeam.mutateAsync}
             isDeleting={deleteTeam.isPending}
             fields={["name", "role", "email", "phone", "image", "bio"]}
           />
@@ -175,11 +229,11 @@ const AdminDashboard = () => {
             title="Blogs"
             items={blogs || []}
             loading={blogsLoading}
-            onCreate={createBlog.mutate}
+            onCreate={createBlog.mutateAsync}
             isCreating={createBlog.isPending}
-            onUpdate={updateBlog.mutate}
+            onUpdate={updateBlog.mutateAsync}
             isUpdating={updateBlog.isPending}
-            onDelete={deleteBlog.mutate}
+            onDelete={deleteBlog.mutateAsync}
             isDeleting={deleteBlog.isPending}
             fields={["title", "author", "excerpt", "content", "image", "date"]}
           />
@@ -189,11 +243,11 @@ const AdminDashboard = () => {
             title="Testimonials"
             items={testimonials || []}
             loading={testimonialsLoading}
-            onCreate={createTestimonial.mutate}
+            onCreate={createTestimonial.mutateAsync}
             isCreating={createTestimonial.isPending}
-            onUpdate={updateTestimonial.mutate}
+            onUpdate={updateTestimonial.mutateAsync}
             isUpdating={updateTestimonial.isPending}
-            onDelete={deleteTestimonial.mutate}
+            onDelete={deleteTestimonial.mutateAsync}
             isDeleting={deleteTestimonial.isPending}
             fields={["name", "role", "company", "content", "image", "rating"]}
           />
@@ -203,11 +257,11 @@ const AdminDashboard = () => {
             title="FAQs"
             items={faqs || []}
             loading={faqsLoading}
-            onCreate={createFaq.mutate}
+            onCreate={createFaq.mutateAsync}
             isCreating={createFaq.isPending}
-            onUpdate={updateFaq.mutate}
+            onUpdate={updateFaq.mutateAsync}
             isUpdating={updateFaq.isPending}
-            onDelete={deleteFaq.mutate}
+            onDelete={deleteFaq.mutateAsync}
             isDeleting={deleteFaq.isPending}
             fields={["question", "answer", "order"]}
           />
@@ -217,11 +271,11 @@ const AdminDashboard = () => {
             title="Pricing Plans"
             items={pricing || []}
             loading={pricingLoading}
-            onCreate={createPricing.mutate}
+            onCreate={createPricing.mutateAsync}
             isCreating={createPricing.isPending}
-            onUpdate={updatePricing.mutate}
+            onUpdate={updatePricing.mutateAsync}
             isUpdating={updatePricing.isPending}
-            onDelete={deletePricing.mutate}
+            onDelete={deletePricing.mutateAsync}
             isDeleting={deletePricing.isPending}
             fields={["name", "price", "popular", "features"]}
           />
@@ -231,11 +285,11 @@ const AdminDashboard = () => {
             title="Users"
             items={users || []}
             loading={usersLoading}
-            onCreate={createUser.mutate}
+            onCreate={createUser.mutateAsync}
             isCreating={createUser.isPending}
-            onUpdate={updateUser.mutate}
+            onUpdate={updateUser.mutateAsync}
             isUpdating={updateUser.isPending}
-            onDelete={deleteUser.mutate}
+            onDelete={deleteUser.mutateAsync}
             isDeleting={deleteUser.isPending}
             fields={["name", "email", "role", "isActive", "password"]}
           />
@@ -269,20 +323,31 @@ const ResourceManager = ({
 
   const handleSave = async (e) => {
     e.preventDefault();
-    if (editing) {
-      await onUpdate({ id: editing, data: formData });
-      setEditing(null);
-      setFormData({});
-    } else {
-      await onCreate(newItem);
-      setNewItem({});
-      setShowCreate(false);
+    try {
+      if (editing) {
+        await onUpdate({ id: editing, data: formData });
+        setEditing(null);
+        setFormData({});
+      } else {
+        await onCreate(newItem);
+        setNewItem({});
+        setShowCreate(false);
+      }
+    } catch (error) {
+      console.error("Failed to save item:", error);
     }
   };
 
   const handleDelete = async (id) => {
-    if (window.confirm("Are you sure you want to delete this item?")) {
-      await onDelete(id);
+    if (
+      typeof window !== "undefined" &&
+      window.confirm("Are you sure you want to delete this item?")
+    ) {
+      try {
+        await onDelete(id);
+      } catch (error) {
+        console.error("Failed to delete item:", error);
+      }
     }
   };
 
@@ -291,12 +356,21 @@ const ResourceManager = ({
       <div className="p-6 border-b border-slate-100 flex items-center justify-between">
         <h2 className="text-xl font-bold text-navy">{title}</h2>
         <button
+          type="button"
           onClick={() => setShowCreate(!showCreate)}
-          className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-            showCreate ? "bg-navy text-white" : "bg-primary text-white hover:bg-navy"
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
+            showCreate
+              ? "bg-navy text-white"
+              : "bg-primary text-white hover:bg-navy"
           }`}
         >
-          {showCreate ? "Cancel" : <Plus size={18} /> Add New}
+          {showCreate ? (
+            "Cancel"
+          ) : (
+            <>
+              <Plus size={18} /> Add New
+            </>
+          )}
         </button>
       </div>
 
@@ -310,10 +384,12 @@ const ResourceManager = ({
                 </label>
                 <input
                   type={field === "password" ? "password" : "text"}
-                  required
+                  required={field !== "password"}
                   className="w-full px-3 py-2 rounded border border-slate-200 focus:ring-2 focus:ring-primary outline-none text-sm"
-                  value={newItem[field] || ""}
-                  onChange={(e) => setNewItem({ ...newItem, [field]: e.target.value })}
+                  value={newItem[field] ?? ""}
+                  onChange={(e) =>
+                    setNewItem({ ...newItem, [field]: e.target.value })
+                  }
                 />
               </div>
             ))}
@@ -333,27 +409,37 @@ const ResourceManager = ({
           <thead>
             <tr className="bg-slate-50 border-b border-slate-100">
               {fields.map((field) => (
-                <th key={field} className="px-4 py-3 text-xs font-semibold text-slate-500 uppercase">
+                <th
+                  key={field}
+                  className="px-4 py-3 text-xs font-semibold text-slate-500 uppercase"
+                >
                   {field}
                 </th>
               ))}
-              <th className="px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Actions</th>
+              <th className="px-4 py-3 text-xs font-semibold text-slate-500 uppercase">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {items.map((item) => (
-              <tr key={item._id} className="hover:bg-slate-50 transition-colors">
+              <tr
+                key={item._id}
+                className="hover:bg-slate-50 transition-colors"
+              >
                 {fields.map((field) => (
                   <td key={field} className="px-4 py-3 text-sm text-slate-700">
                     {editing === item._id ? (
                       <input
                         type={field === "password" ? "password" : "text"}
                         className="w-full px-2 py-1 rounded border border-slate-200 focus:ring-2 focus:ring-primary outline-none text-sm"
-                        value={formData[field] || ""}
-                        onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
+                        value={formData[field] ?? ""}
+                        onChange={(e) =>
+                          setFormData({ ...formData, [field]: e.target.value })
+                        }
                       />
                     ) : (
-                      item[field] ?? "-"
+                      formatCellValue(item[field])
                     )}
                   </td>
                 ))}
@@ -361,6 +447,7 @@ const ResourceManager = ({
                   {editing === item._id ? (
                     <div className="flex gap-2">
                       <button
+                        type="button"
                         onClick={handleSave}
                         disabled={isUpdating}
                         className="px-3 py-1.5 rounded bg-primary text-white text-xs font-semibold disabled:opacity-50"
@@ -368,6 +455,7 @@ const ResourceManager = ({
                         {isUpdating ? "Saving..." : "Save"}
                       </button>
                       <button
+                        type="button"
                         onClick={() => setEditing(null)}
                         className="px-3 py-1.5 rounded bg-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-300"
                       >
@@ -377,14 +465,17 @@ const ResourceManager = ({
                   ) : (
                     <div className="flex gap-2">
                       <button
+                        type="button"
                         onClick={() => handleEdit(item)}
-                        className="px-3 py-1.5 rounded bg-primary text-white text-xs font-semibold hover:bg-navy"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary text-white text-xs font-semibold hover:bg-navy"
                       >
                         <Edit size={16} /> Edit
                       </button>
                       <button
+                        type="button"
+                        disabled={isDeleting}
                         onClick={() => handleDelete(item._id)}
-                        className="px-3 py-1.5 rounded bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100 disabled:opacity-50"
                       >
                         <Trash2 size={16} /> Delete
                       </button>
@@ -395,7 +486,10 @@ const ResourceManager = ({
             ))}
             {items.length === 0 && (
               <tr>
-                <td colSpan={fields.length + 1} className="px-4 py-8 text-center text-slate-400 text-sm">
+                <td
+                  colSpan={fields.length + 1}
+                  className="px-4 py-8 text-center text-slate-400 text-sm"
+                >
                   No items found
                 </td>
               </tr>

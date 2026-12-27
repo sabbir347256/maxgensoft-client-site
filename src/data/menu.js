@@ -1,13 +1,7 @@
 export const menu = [
   { key: "home", href: "/" },
   { key: "about", href: "/about" },
-  {
-    key: "services",
-    children: [
-      { key: "services", href: "/services" },
-      { key: "serviceDetails", href: "/service-details" },
-    ],
-  },
+  { key: "services", href: "/services" },
   {
     key: "pages",
     children: [
@@ -28,13 +22,14 @@ export const menu = [
       { key: "errorPage", href: "/error-page" },
     ],
   },
-  {
-    key: "blog",
-    children: [
-      { key: "blog", href: "/blog" },
-      { key: "blogDetails", href: "/blog-details" },
-    ],
-  },
+  { key: "blog", href: "/blog" },
+
+  // {
+  //   key: "blog",
+  //   children: [
+  //     { key: "blog", href: "/blog" },
+  //     { key: "blogDetails", href: "/blog-details" },
+  //   ],
+  // },
   { key: "contact", href: "/contact" },
 ];
-

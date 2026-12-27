@@ -7,6 +7,7 @@ import { QueryProvider } from "@/components/providers/QueryProvider";
 import Topbar from "@/shared/Topbar";
 import Navbar from "@/shared/Navbar";
 import Footer from "@/shared/Footer";
+import NavigationProgress from "@/components/providers/NavigationProgress";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -42,6 +43,7 @@ const RootLayout = ({ children }) => {
         <QueryProvider>
           <AuthProvider>
             <LanguageProvider>
+              <NavigationProgress></NavigationProgress>
               <Topbar />
               <Navbar />
               <main>{children}</main>
